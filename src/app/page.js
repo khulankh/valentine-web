@@ -1,66 +1,101 @@
-import Image from "next/image";
-import styles from "./page.module.css";
+"use client";
+
+import { useState } from "react";
+import "./globals.css";
+import QASection from "../components/QASection";
+import LetterSection from "../components/LetterSection"; // Make sure you create this component
 
 export default function Home() {
+  const [yesSize, setYesSize] = useState(1);
+  const [noSize, setNoSize] = useState(1);
+  const [showQA, setShowQA] = useState(false);
+  const [showLetter, setShowLetter] = useState(false);
+
+  const handleYes = () => {
+    setShowQA(true);
+  };
+
+  const handleNo = () => {
+    setNoSize((prev) => Math.max(prev - 0.1, 0.5));
+    setYesSize((prev) => Math.min(prev + 0.1, 2));
+  };
+
+  // Callback for QASection to show LetterSection after 6 seconds
+  const handleQAComplete = () => {
+    setTimeout(() => setShowLetter(true), 6000);
+  };
+
   return (
-    <div className={styles.page}>
-      <main className={styles.main}>
-        <Image
-          className={styles.logo}
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className={styles.intro}>
-          <h1>To get started, edit the page.js file.</h1>
-          <p>
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className={styles.ctas}>
-          <a
-            className={styles.primary}
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
+    <main
+      style={{
+        minHeight: "100vh",
+        backgroundColor: "#FFE4EF",
+        display: "flex",
+        justifyContent: "center",
+        alignItems: "center",
+        flexDirection: "column",
+        padding: "20px",
+        fontFamily: "'Comic Sans MS', cursive, sans-serif",
+      }}
+    >
+      {!showQA && !showLetter ? (
+        <>
+          <h1
+            style={{ fontSize: "2rem", color: "#ff4d6d", marginBottom: "20px" }}
           >
-            <Image
-              className={styles.logo}
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className={styles.secondary}
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
-    </div>
+            Will you be my Valentine?
+          </h1>
+          <img
+            src="https://media2.giphy.com/media/v1.Y2lkPTc5MGI3NjExMThqenEwamQxbm01a3RoMzJ5cXFmOXk1MXpteGJkcmM0cGRxazJjdyZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/l4pTdcifPZLpDjL1e/giphy.gif"
+            alt="Cute lovely bear"
+            style={{
+              width: "250px",
+              marginBottom: "20px",
+              borderRadius: "20px",
+            }}
+          />
+          <div style={{ display: "flex", gap: "20px" }}>
+            <button
+              id="yes"
+              onClick={handleYes}
+              style={{
+                transform: `scale(${yesSize})`,
+                backgroundColor: "#ff4d6d",
+                color: "white",
+                border: "none",
+                padding: "12px 25px",
+                borderRadius: "10px",
+                cursor: "pointer",
+                fontSize: "18px",
+                transition: "all 0.3s ease",
+              }}
+            >
+              Yes
+            </button>
+            <button
+              id="no"
+              onClick={handleNo}
+              style={{
+                transform: `scale(${noSize})`,
+                backgroundColor: "#ff80bf",
+                color: "white",
+                border: "none",
+                padding: "12px 25px",
+                borderRadius: "10px",
+                cursor: "pointer",
+                fontSize: "18px",
+                transition: "all 0.3s ease",
+              }}
+            >
+              No
+            </button>
+          </div>
+        </>
+      ) : showQA && !showLetter ? (
+        <QASection onComplete={handleQAComplete} />
+      ) : (
+        <LetterSection />
+      )}
+    </main>
   );
 }
